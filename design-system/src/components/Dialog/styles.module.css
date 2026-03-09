@@ -1,0 +1,87 @@
+.Button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: var(--dialog-size-button-height);
+  padding: 0 var(--spacing-3);
+
+  border: 1px solid var(--dialog-button-border-default);
+  border-radius: var(--radius-medium);
+
+  background-color: var(--dialog-button-background-default);
+  color: var(--dialog-button-text-default);
+
+  font-family: inherit;
+  font-size: var(--typography-body-medium-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--typography-body-medium-line-height);
+
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .Button:hover {
+    background-color: var(--dialog-button-background-hover);
+  }
+}
+
+.Button:active {
+  background-color: var(--dialog-button-background-active);
+}
+
+.Button:focus-visible {
+  outline: 2px solid var(--dialog-button-outline-focus);
+  outline-offset: -1px;
+}
+
+.Backdrop {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+
+  background-color: var(--dialog-backdrop-background);
+  opacity: 0.2;
+
+  transition: opacity 150ms;
+}
+
+.Popup {
+  box-sizing: border-box;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 24rem;
+  max-width: calc(100vw - 3rem);
+
+  padding: var(--dialog-spacing-popup-padding);
+
+  border-radius: var(--radius-large);
+
+  outline: 1px solid var(--dialog-popup-border);
+
+  background-color: var(--dialog-popup-background);
+  color: var(--dialog-popup-text);
+
+  transition: all 150ms;
+}
+
+.Description {
+  margin-bottom: var(--spacing-6);
+
+  font-size: var(--typography-body-medium-font-size);
+  line-height: var(--typography-body-medium-line-height);
+
+  color: var(--dialog-description-text);
+}
+
+.Actions {
+  display: flex;
+  justify-content: end;
+  gap: var(--dialog-spacing-actions-gap);
+}

@@ -1,0 +1,21 @@
+{
+  "surface": {
+    "primary": {
+      "background": { "value": "{color.background.primary}" },
+      "text": { "value": "{color.text.primary}" }
+    },
+    "secondary": {
+      "background": { "value": "{color.background.secondary}" },
+      "text": { "value": "{color.text.secondary}" }
+    },
+    "outline": {
+      "primary": { "value": "{color.outline.primary}" }
+    },
+    "border": { 
+      "primary": { "value": "{color.border.primary}" } 
+    },
+    "shadow": {
+      "primary": { "value": "{color.shadow.primary}" }
+    }
+  }
+}

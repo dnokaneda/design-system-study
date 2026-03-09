@@ -1,0 +1,13 @@
+.CheckboxGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+  gap: var(--checkbox-group-gap);
+
+  color: var(--checkbox-label-text);
+}
+
+.Caption {
+  font-weight: var(--font-weight-medium);
+}

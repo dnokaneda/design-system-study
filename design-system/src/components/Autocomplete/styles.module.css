@@ -1,0 +1,121 @@
+.Label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+
+  font-size: var(--autocomplete-label-font-size);
+  line-height: var(--autocomplete-label-line-height);
+  font-weight: var(--autocomplete-label-font-weight);
+
+  color: var(--autocomplete-label-color);
+}
+
+.Input {
+  box-sizing: border-box;
+  margin: 0;
+
+  padding-left: var(--autocomplete-input-padding-x);
+
+  border: 1px solid var(--autocomplete-input-border);
+  border-radius: var(--autocomplete-input-radius);
+
+  width: 16rem;
+  height: var(--autocomplete-input-height);
+
+  font-family: inherit;
+  font-size: var(--autocomplete-input-font-size);
+
+  background-color: var(--autocomplete-input-background);
+  color: var(--autocomplete-input-text);
+
+  outline: none;
+
+  &:focus {
+    border-color: var(--autocomplete-input-outline);
+    outline: 1px solid var(--autocomplete-input-outline);
+  }
+
+  @media (min-width: 500px) {
+    width: 20rem;
+  }
+}
+
+.Positioner {
+  outline: 0;
+}
+
+.Popup {
+  box-sizing: border-box;
+
+  border-radius: var(--autocomplete-popup-radius);
+  border: 1px solid var(--autocomplete-popup-border);
+
+  background-color: var(--autocomplete-popup-background);
+  color: var(--autocomplete-popup-text);
+
+  width: var(--anchor-width);
+  max-height: 23rem;
+  max-width: var(--available-width);
+
+  box-shadow: 0 10px 15px -3px var(--autocomplete-popup-shadow);
+}
+
+.List {
+  box-sizing: border-box;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding-block: var(--spacing-2);
+  scroll-padding-block: var(--spacing-2);
+
+  outline: 0;
+
+  max-height: min(23rem, var(--available-height));
+
+  &[data-empty] {
+    padding: 0;
+  }
+}
+
+.Item {
+  box-sizing: border-box;
+  outline: 0;
+
+  cursor: default;
+  user-select: none;
+
+  padding-block: var(--autocomplete-item-padding-y);
+  padding-left: var(--autocomplete-item-padding-x);
+  padding-right: calc(var(--autocomplete-item-padding-x) * 2);
+
+  display: flex;
+
+  font-size: var(--autocomplete-item-font-size);
+  line-height: 1rem;
+
+  color: var(--autocomplete-item-text);
+}
+
+.Item[data-highlighted] {
+  color: var(--autocomplete-item-hover-text);
+  background-color: var(--autocomplete-item-hover-background);
+}
+
+.Separator {
+  margin: var(--spacing-2) var(--spacing-4);
+  height: 1px;
+
+  background-color: var(--surface-border-primary);
+}
+
+.Empty:not(:empty) {
+  box-sizing: border-box;
+
+  padding: var(--spacing-4);
+
+  font-size: var(--autocomplete-empty-font-size);
+  line-height: 1rem;
+
+  color: var(--autocomplete-empty-text);
+}

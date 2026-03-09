@@ -1,0 +1,91 @@
+.Trigger {
+  padding: 0;
+  margin: 0;
+
+  background: none;
+  border: none;
+}
+
+.Backdrop {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+
+  background-color: var(--alert-dialog-color-backdrop);
+  opacity: 0.6;
+
+  transition: opacity 150ms ease;
+
+  /* iOS 26+: Ensure the backdrop covers the entire visible viewport */
+  @supports (-webkit-touch-callout: none) {
+    position: absolute;
+  }
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+}
+
+.Popup {
+  box-sizing: border-box;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 24rem;
+  max-width: calc(100vw - var(--spacing-12));
+
+  margin-top: calc(-1 * var(--spacing-8));
+
+  padding: var(--spacing-6);
+
+  border-radius: var(--radius-large);
+  outline: 1px solid var(--alert-dialog-color-border-primary);
+
+  background-color: var(--alert-dialog-color-background-primary);
+  color: var(--alert-dialog-color-text-primary);
+
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.Popup[data-starting-style],
+.Popup[data-ending-style] {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+.Title {
+  margin-top: calc(-1 * var(--spacing-1));
+  margin-bottom: var(--spacing-1);
+
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-medium);
+
+  font-size: var(--typography-heading-h2-font-size);
+  line-height: var(--typography-heading-h2-line-height);
+
+  color: var(--alert-dialog-color-text-primary);
+}
+
+.Description {
+  margin: 0 0 var(--spacing-6);
+
+  font-family: var(--font-family-base);
+
+  font-size: var(--typography-body-medium-font-size);
+  line-height: var(--typography-body-medium-line-height);
+
+  color: var(--alert-dialog-color-text-secondary);
+}
+
+.Actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+}

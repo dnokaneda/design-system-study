@@ -1,0 +1,16 @@
+{
+  "action": {
+    "hover": {
+      "background": { "value": "{color.background.secondary}" },
+      "text": { "value": "{color.text.primary}" }
+    },
+    "active": {
+      "background": { "value": "{color.background.primary}" },
+      "text": { "value": "{color.text.primary}" }
+    },
+    "disabled": {
+      "background": { "value": "{color.background.disabled}" },
+      "text": { "value": "{color.text.disabled}" }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+.Label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--input-spacing-label-gap);
+
+  font-size: var(--input-typography-label-font-size);
+  line-height: var(--input-typography-label-line-height);
+  font-weight: var(--input-typography-label-font-weight);
+
+  color: var(--input-color-label-text);
+}
+
+.InputWrapper {
+  position: relative;
+
+  &:has(.Clear) .Input {
+    padding-right: calc(var(--spacing-2) + var(--spacing-6));
+  }
+}
+
+.Input {
+  box-sizing: border-box;
+
+  width: var(--input-size-width);
+  height: var(--input-size-height);
+
+  padding-left: var(--input-spacing-padding-x);
+  padding-right: calc(var(--spacing-2) + var(--spacing-6));
+
+  border: 1px solid var(--input-color-border-default);
+  border-radius: var(--input-radius-default);
+
+  font-family: inherit;
+  font-size: var(--input-typography-input-font-size);
+  line-height: var(--input-typography-input-line-height);
+  font-weight: var(--input-typography-input-font-weight);
+
+  background-color: var(--input-color-background-default);
+  color: var(--surface-primary-text);
+
+  &:focus {
+    outline: 2px solid var(--input-color-focus-outline);
+    outline-offset: -1px;
+  }
+
+  &::placeholder {
+    color: var(--input-color-placeholder-text);
+  }
+}
+
+.ActionButtons {
+  position: absolute;
+
+  right: var(--spacing-2);
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+  height: var(--input-size-height);
+
+  color: var(--combobox-color-text-muted);
+}
+
+.Trigger,
+.Clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--combobox-icon-size);
+  height: var(--input-size-height);
+
+  border: none;
+  background: none;
+
+  color: var(--combobox-color-text-muted);
+  border-radius: var(--radius-small);
+}
+
+.ClearIcon,
+.TriggerIcon {
+  width: var(--combobox-icon-size);
+  height: var(--combobox-icon-size);
+}
+
+.Positioner {
+  outline: none;
+}
+
+.Popup {
+  box-sizing: border-box;
+
+  width: var(--anchor-width);
+  max-width: var(--available-width);
+  max-height: 25rem;
+
+  border-radius: var(--combobox-radius-popup);
+
+  background-color: var(--combobox-color-background-default);
+  color: var(--combobox-color-text-default);
+
+  border: 1px solid var(--combobox-color-border-default);
+
+  box-shadow: 0 8px 16px var(--combobox-color-shadow-popup);
+
+  transition: opacity 0.1s, transform 0.1s;
+
+  transform-origin: var(--transform-origin);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.List {
+  overflow-y: auto;
+
+  padding-block: var(--combobox-spacing-list-padding);
+
+  scroll-padding-block: var(--combobox-spacing-list-padding);
+
+  max-height: min(23rem, var(--available-height));
+}
+
+.Item {
+  display: grid;
+
+  grid-template-columns: var(--spacing-3) 1fr;
+
+  gap: var(--spacing-2);
+
+  padding-block: var(--combobox-spacing-item-y);
+  padding-left: var(--combobox-spacing-item-x);
+  padding-right: calc(var(--combobox-spacing-item-x) * 2);
+
+  border-radius: var(--combobox-radius-item);
+
+  font-size: var(--combobox-typography-item-font-size);
+  line-height: var(--combobox-typography-item-line-height);
+  font-weight: var(--combobox-typography-item-font-weight);
+
+  color: var(--combobox-color-text-default);
+
+  cursor: pointer;
+}
+
+.Item[data-highlighted] {
+  background-color: var(--combobox-color-item-hover-background);
+  color: var(--combobox-color-item-hover-text);
+}
+
+.ItemIndicatorIcon {
+  width: var(--spacing-3);
+  height: var(--spacing-3);
+}
+
+.Empty:not(:empty) {
+  padding: var(--spacing-4);
+
+  font-size: var(--combobox-typography-empty-font-size);
+  line-height: var(--combobox-typography-empty-line-height);
+
+  color: var(--combobox-color-text-muted);
+}

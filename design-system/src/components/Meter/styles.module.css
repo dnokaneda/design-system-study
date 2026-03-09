@@ -1,0 +1,36 @@
+.Meter {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-row-gap: 0.5rem;
+  width: 12rem;
+}
+
+.Label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--surface-primary-text);
+}
+
+.Value {
+  grid-column-start: 2;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--surface-primary-text);
+  text-align: right;
+}
+
+.Track {
+  grid-column: 1 / 3;
+  overflow: hidden;
+  background-color: var(--surface-secondary-background);
+  box-shadow: inset 0 0 0 1px var(--surface-border-primary);
+  height: 0.5rem;
+}
+
+.Indicator {
+  background-color: var(--surface-secondary-text);
+  transition: width 500ms;
+}

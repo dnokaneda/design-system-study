@@ -1,0 +1,75 @@
+.Trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 15rem;
+  height: 12rem;
+
+  border: 1px solid var(--context-menu-color-trigger-border-default);
+  color: var(--context-menu-color-trigger-text-default);
+  background-color: var(--context-menu-color-trigger-background-default);
+
+  border-radius: var(--radius-medium);
+
+  user-select: none;
+}
+
+.Positioner {
+  outline: 0;
+}
+
+.Popup {
+  box-sizing: border-box;
+
+  padding-block: var(--context-menu-size-popup-padding);
+
+  border-radius: var(--context-menu-size-popup-radius);
+
+  background-color: var(--context-menu-color-popup-background-default);
+  color: var(--context-menu-color-popup-text-default);
+
+  border: 1px solid var(--context-menu-color-popup-border-default);
+
+  box-shadow: 0 10px 15px -3px var(--context-menu-color-popup-shadow-default);
+
+  transform-origin: var(--transform-origin);
+
+  transition:
+    transform 150ms,
+    opacity 150ms;
+
+  &[data-ending-style] {
+    opacity: 0;
+  }
+}
+
+.Item {
+  outline: 0;
+  cursor: default;
+
+  user-select: none;
+
+  padding-block: var(--context-menu-size-item-padding-y);
+  padding-inline: var(--context-menu-size-item-padding-x);
+
+  display: flex;
+
+  font-size: var(--context-menu-size-item-font-size);
+  line-height: var(--context-menu-size-item-line-height);
+
+  color: var(--context-menu-color-item-text-default);
+
+  &[data-highlighted] {
+    color: var(--context-menu-color-item-text-hover);
+    background-color: var(--context-menu-color-item-background-hover);
+  }
+}
+
+.Separator {
+  margin: var(--context-menu-size-separator-margin);
+  height: var(--context-menu-size-separator-height);
+
+  background-color: var(--context-menu-color-separator-background-default);
+}

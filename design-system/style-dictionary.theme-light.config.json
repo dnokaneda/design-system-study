@@ -1,0 +1,25 @@
+{
+  "source": [
+    "tokens/core/colors.json",
+    "tokens/core/core.json",
+    "tokens/core/components.json",
+    "tokens/alias/interactions.json",
+    "tokens/alias/surfaces.json",
+    "tokens/themes/light.json"
+  ],
+  "platforms": {
+    "css-theme-light": {
+      "transformGroup": "css",
+      "buildPath": "build/css/",
+      "files": [
+        {
+          "destination": "theme-light.css",
+          "format": "css/variables",
+          "options": {
+            "selector": "[data-theme='light']"
+          }
+        }
+      ]
+    }
+  }
+}

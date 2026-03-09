@@ -1,0 +1,53 @@
+.Field {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--field-container-gap);
+  width: 100%;
+  max-width: var(--field-container-max-width);
+}
+
+.Label {
+  font-size: var(--field-label-font-size);
+  line-height: var(--field-label-line-height);
+  font-weight: var(--field-label-font-weight);
+  color: var(--field-label-color);
+}
+
+.Input {
+  box-sizing: border-box;
+  padding-left: var(--field-input-padding-x);
+  margin: 0;
+
+  border: 1px solid var(--field-input-border);
+  border-radius: var(--field-input-radius);
+
+  width: 100%;
+  height: var(--field-input-height);
+
+
+
+  font-family: inherit;
+  font-size: var(--typography-body-medium-font-size);
+
+  background-color: var(--field-input-background);
+  color: var(--field-input-text);
+}
+
+.Input:focus {
+  outline: 2px solid var(--field-input-focus-outline);
+  outline-offset: -1px;
+}
+
+.Error {
+  font-size: var(--field-error-font-size);
+  line-height: var(--field-error-line-height);
+  color: var(--field-error-color);
+}
+
+.Description {
+  margin: 0;
+  font-size: var(--field-description-font-size);
+  line-height: var(--field-description-line-height);
+  color: var(--field-description-color);
+}

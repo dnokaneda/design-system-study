@@ -1,0 +1,117 @@
+.Menubar {
+  display: flex;
+  background-color: var(--surface-primary-background);
+  border: 1px solid var(--surface-border-primary);
+  border-radius: 0.375rem;
+  padding: 0.125rem;
+}
+
+.MenuTrigger {
+  box-sizing: border-box;
+  background: none;
+  padding: 0 0.75rem;
+  margin: 0;
+  outline: 0;
+  border: 0;
+  color: var(--surface-secondary-text);
+  border-radius: 0.25rem;
+  user-select: none;
+  height: 2rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+
+  &[data-pressed],
+  &:focus-visible {
+    background-color: var(--action-hover-background);
+    outline: none;
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+  }
+}
+
+.MenuPositioner {
+  outline: 0;
+}
+
+.MenuPopup {
+  box-sizing: border-box;
+
+  padding-block: 0.25rem;
+
+  border-radius: 0.375rem;
+
+  background-color: var(--surface-primary-background);
+
+  color: var(--surface-primary-text);
+
+  transform-origin: var(--transform-origin);
+
+  &[data-ending-style] {
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+
+  &[data-instant] {
+    transition: none;
+  }
+
+  outline: 1px solid var(--surface-border-primary);
+
+  box-shadow:
+    0 10px 15px -3px var(--surface-shadow-primary),
+    0 4px 6px -4px var(--surface-shadow-primary);
+}
+
+.MenuItem {
+  outline: 0;
+  cursor: default;
+  user-select: none;
+  padding: 0.5rem 1rem;
+  display: flex;
+  font-size: 0.875rem;
+  line-height: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--surface-primary-text);
+
+  &[data-popup-open] {
+    z-index: 0;
+    position: relative;
+  }
+
+  &[data-popup-open]::before {
+    content: '';
+    z-index: -1;
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0.25rem;
+    border-radius: 0.25rem;
+    background-color: var(--action-hover-background);
+  }
+
+  &[data-highlighted] {
+    z-index: 0;
+    position: relative;
+    color: var(--surface-primary-background);
+  }
+
+  &[data-highlighted]::before {
+    content: '';
+    z-index: -1;
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0.25rem;
+    border-radius: 0.25rem;
+    background-color: var(--surface-primary-text);
+  }
+}
+
+.MenuSeparator {
+  margin: 0.375rem 1rem;
+  height: 1px;
+  background-color: var(--surface-border-primary);
+}
